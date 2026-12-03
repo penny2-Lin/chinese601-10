@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>《耶誕節的溫暖琴聲》— 詞語互動式自學網頁</title>
+    <!-- 引入 Google Fonts 思源黑體與圓體風格字型，提升國小學生閱讀舒適度 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================================================
+           1. 色彩變數與基礎設定（冬日聖誕木屋色調）
+           ========================================================================== */
+        :root {
+            --bg-cream: #FFFDF7;          /* 奶油白背景 */
+            --bg-warm-beige: #F7EFE2;     /* 暖米色卡片底 */
+            --bg-wood-light: #EFE2CE;     /* 淺木紋色 */
+            --primary-pine: #2D5A4C;      /* 松針綠（主色） */
+            --primary-pine-light: #3E7B68;
+            --accent-cinnamon: #B84A39;   /* 肉桂紅（強調色） */
+            --accent-cinnamon-hover: #9E3B2C;
+            --accent-gold: #E5A93B;       /* 金黃色（點綴與選取光暈） */
+            --accent-gold-light: #FFF3D6;
+            --blank-blue: #2563EB;        /* 挖空區藍色 */
+            --blank-blue-bg: #EFF6FF;
+            --blank-blue-border: #93C5FD;
+            --text-dark: #3B2F2F;         /* 深可可色文字，比純黑更柔和護眼 */
+            --text-muted: #6E5D55;
+            --correct-green: #15803D;
+            --correct-bg: #DCFCE7;
+            --wrong-red: #B91C1C;
+            --wrong-bg: #FEE2E2;
+            --shadow-soft: 0 8px 24px rgba(59, 47, 47, 0.08);
+            --shadow-card: 0 4px 12px rgba(59, 47, 47, 0.06);
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --radius-sm: 10px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+            background-color: var(--bg-cream);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(229, 169, 59, 0.08) 0%, transparent 25%),
+                radial-gradient(circle at 90% 80%, rgba(45, 90, 76, 0.07) 0%, transparent 30%);
+            color: var(--text-dark);
+            line-height: 1.8;
+            min-height: 100vh;
+            padding-bottom: 40px;
+        }
+
+        /* ==========================================================================
+           2. 頂部標題區與冬日木屋橫幅插圖
+           ========================================================================== */
+        .hero-header {
+            background: linear-gradient(135deg, var(--primary-pine) 0%, #1F4237 100%);
+            color: #FFFDF7;
+            padding: 24px 20px 28px;
+            border-bottom: 6px solid var(--accent-gold);
+            box-shadow: 0 6px 20px rgba(31, 66, 55, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 裝飾雪花點點 */
+        .hero-header::before {
+            content: "❄ ✦ ❅ ✦ ❄ ✦ ❅";
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            letter-spacing: 18px;
+            font-size: 0.85rem;
+            color: rgba(255, 253, 247, 0.25);
+            white-space: nowrap;
+        }
+
+        .header-container {
+            max-width: 1240px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .title-group {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .badge-tag {
+            display: inline-block;
+            background-color: var(--accent-cinnamon);
+            color: #FFF;
+            font-size: 0.9rem;
+            font-weight: 700;
+            padding: 4px 14px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+            letter-spacing: 1px;
+        }
+
+        .main-title {
+            font-size: clamp(1.6rem, 3.2vw, 2.35rem);
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            line-height: 1.3;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+            color: #FFFDF7;
+        }
+
+        .main-title span {
+            color: var(--accent-gold);
+        }
+
+        .sub-desc {
+            margin-top: 8px;
+            font-size: 1rem;
+            color: #E2ECE9;
+            font-weight: 500;
+        }
+
+        .header-illustration {
+            width: 260px;
+            max-width: 100%;
+            height: auto;
+            flex-shrink: 0;
+            filter: drop-shadow(0 6px 12px rgba(0,0,0,0.2));
+        }
+
+        /* ==========================================================================
+           3. 操作指引提示條
+           ========================================================================== */
+        .guide-bar {
+            max-width: 1240px;
+            margin: 20px auto 0;
+            padding: 0 20px;
+        }
+
+        .guide-box {
+            background-color: var(--accent-gold-light);
+            border: 2px dashed var(--accent-gold);
+            border-radius: var(--radius-md);
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.98rem;
+            color: var(--text-dark);
+        }
+
+        .guide-steps {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .step-pill {
+            background: #FFF;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-weight: 700;
+            color: var(--primary-pine);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .progress-badge {
+            background-color: var(--primary-pine);
+            color: #FFF;
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        /* ==========================================================================
+           4. 主版面雙欄配置（左：故事閱讀填空區，右：詞庫與詞語小百科）
+           ========================================================================== */
+        .main-layout {
+            max-width: 1240px;
+            margin: 20px auto 0;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1.25fr 0.95fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        @media (max-width: 960px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 通用卡片容器 */
+        .card-panel {
+            background-color: #FFFFFF;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+            border: 2px solid var(--bg-wood-light);
+            overflow: hidden;
+        }
+
+        .panel-header {
+            background-color: var(--bg-warm-beige);
+            padding: 14px 22px;
+            border-bottom: 2px solid var(--bg-wood-light);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .panel-title {
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: var(--primary-pine);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* ==========================================================================
+           5. 左側：故事閱讀與填空區
+           ========================================================================== */
+        .story-body {
+            padding: 26px 28px;
+            background-color: #FFFDF9;
+        }
+
+        /* 故事插圖列 */
+        .story-illustrations {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 22px;
+            background: var(--bg-warm-beige);
+            padding: 12px;
+            border-radius: var(--radius-md);
+            border: 1.5px solid var(--bg-wood-light);
+        }
+
+        @media (max-width: 540px) {
+            .story-illustrations {
+                grid-template-columns: 1fr;
+            }
+            .story-body {
+                padding: 20px 18px;
+            }
+        }
+
+        .illus-card {
+            background: #FFF;
+            border-radius: var(--radius-sm);
+            padding: 8px;
+            text-align: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .illus-card svg {
+            width: 100%;
+            max-width: 120px;
+            height: 82px;
+        }
+
+        .illus-caption {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* 故事段落排版 */
+        .story-text p {
+            font-size: 1.18rem;
+            line-height: 2.35;
+            text-indent: 2em;
+            margin-bottom: 18px;
+            color: var(--text-dark);
+            letter-spacing: 0.5px;
+        }
+
+        .story-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* 挖空區（藍色底線/方框設計） */
+        .blank-slot {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 104px;
+            height: 38px;
+            padding: 0 12px;
+            margin: 0 4px;
+            vertical-align: middle;
+            background-color: var(--blank-blue-bg);
+            border: 2px dashed var(--blank-blue-border);
+            border-bottom: 3px solid var(--blank-blue);
+            border-radius: 8px;
+            color: var(--blank-blue);
+            font-weight: 700;
+            font-size: 1.08rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            user-select: none;
+            text-indent: 0;
+            position: relative;
+        }
+
+        .blank-slot:hover {
+            background-color: #DBEAFE;
+            transform: translateY(-1px);
+            box-shadow: 0 3px 8px rgba(37, 99, 235, 0.18);
+        }
+
+        /* 拖曳經過時的視覺高亮 */
+        .blank-slot.drag-over {
+            background-color: var(--accent-gold-light);
+            border-color: var(--accent-gold);
+            border-style: solid;
+            transform: scale(1.06);
+        }
+
+        /* 已填入詞語的狀態 */
+        .blank-slot.filled {
+            background-color: #E0F2FE;
+            border-style: solid;
+            border-color: #0284C7;
+            border-bottom-width: 3px;
+            color: #0369A1;
+            box-shadow: 0 2px 5px rgba(2, 132, 199, 0.15);
+        }
+
+        .blank-slot.filled:hover::after {
+            content: "×";
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            width: 18px;
+            height: 18px;
+            background: var(--accent-cinnamon);
+            color: #fff;
+            border-radius: 50%;
+            font-size: 12px;
+            line-height: 18px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        /* 批改結果：答對 */
+        .blank-slot.correct {
+            background-color: var(--correct-bg);
+            border-color: var(--correct-green);
+            border-bottom-color: var(--correct-green);
+            color: var(--correct-green);
+        }
+
+        .blank-slot.correct::before {
+            content: "✔ ";
+            font-weight: 900;
+            margin-right: 3px;
+        }
+
+        /* 批改結果：答錯 */
+        .blank-slot.wrong {
+            background-color: var(--wrong-bg);
+            border-color: var(--wrong-red);
+            border-bottom-color: var(--wrong-red);
+            color: var(--wrong-red);
+            animation: gentleShake 0.4s ease;
+        }
+
+        .blank-slot.wrong::before {
+            content: "✘ ";
+            font-weight: 900;
+            margin-right: 3px;
+        }
+
+        @keyframes gentleShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-4px); }
+            75% { transform: translateX(4px); }
+        }
+
+        /* 左側底部控制按鈕列 */
+        .action-bar {
+            padding: 18px 24px;
+            background-color: var(--bg-warm-beige);
+            border-top: 2px solid var(--bg-wood-light);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 999px;
+            padding: 11px 22px;
+            font-family: inherit;
+            font-size: 1.02rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-check {
+            background-color: var(--accent-cinnamon);
+            color: #FFF;
+        }
+
+        .btn-check:hover {
+            background-color: var(--accent-cinnamon-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-reset {
+            background-color: #FFF;
+            color: var(--text-dark);
+            border: 2px solid #D6C7B2;
+        }
+
+        .btn-reset:hover {
+            background-color: #F5EDE0;
+            transform: translateY(-2px);
+        }
+
+        .btn-all-words {
+            background-color: var(--primary-pine);
+            color: #FFF;
+        }
+
+        .btn-all-words:hover {
+            background-color: var(--primary-pine-light);
+            transform: translateY(-2px);
+        }
+
+        /* 成績與回饋橫幅 */
+        .feedback-banner {
+            margin: 0 24px 20px;
+            padding: 14px 18px;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 1.05rem;
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .feedback-banner.show {
+            display: flex;
+        }
+
+        .feedback-banner.perfect {
+            background-color: var(--correct-bg);
+            border: 2px solid var(--correct-green);
+            color: var(--correct-green);
+        }
+
+        .feedback-banner.partial {
+            background-color: var(--accent-gold-light);
+            border: 2px solid var(--accent-gold);
+            color: #854D0E;
+        }
+
+        /* ==========================================================================
+           6. 右側：詞庫卡片區與詞語小百科
+           ========================================================================== */
+        .right-column {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+            position: sticky;
+            top: 20px;
+        }
+
+        @media (max-width: 960px) {
+            .right-column {
+                position: static;
+            }
+        }
+
+        .word-bank-body {
+            padding: 18px 20px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        @media (max-width: 480px) {
+            .word-bank-body {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* 詞庫卡片按鈕 */
+        .word-chip {
+            background-color: #FFFDF7;
+            border: 2px solid #DFD0B8;
+            border-bottom: 4px solid #C8B496;
+            border-radius: var(--radius-sm);
+            padding: 10px 8px;
+            font-family: inherit;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: all 0.18s ease;
+            text-align: center;
+            user-select: none;
+            position: relative;
+        }
+
+        .word-chip:hover {
+            background-color: var(--accent-gold-light);
+            border-color: var(--accent-gold);
+            transform: translateY(-2px);
+        }
+
+        /* 選取狀態（高亮金框與松針綠底） */
+        .word-chip.selected {
+            background-color: var(--primary-pine);
+            color: #FFFDF7;
+            border-color: var(--accent-gold);
+            border-bottom-color: #1A382F;
+            box-shadow: 0 0 0 3px rgba(229, 169, 59, 0.55);
+            transform: translateY(-2px) scale(1.03);
+        }
+
+        /* 已被填入文章的詞語（仍可點擊查詢詞義！） */
+        .word-chip.used {
+            background-color: #EFECE6;
+            color: #9A8F85;
+            border-color: #DCD5C9;
+            border-bottom-width: 2px;
+            text-decoration: line-through;
+        }
+
+        .word-chip.used.selected {
+            background-color: #5C7A70;
+            color: #FFF;
+            text-decoration: none;
+        }
+
+        /* 詞語小百科面板 */
+        .encyclopedia-panel {
+            border-color: var(--accent-gold);
+            background: linear-gradient(180deg, #FFFDF7 0%, #FFF8EA 100%);
+        }
+
+        .encyclopedia-panel .panel-header {
+            background-color: var(--accent-gold-light);
+            border-bottom-color: #F2D388;
+        }
+
+        .encyclopedia-panel .panel-title {
+            color: #8C5319;
+        }
+
+        .encyclopedia-content {
+            padding: 20px 22px;
+            min-height: 210px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .ency-empty {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 16px 0;
+        }
+
+        .ency-empty-icon {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+        }
+
+        .ency-word-header {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #EBD5A7;
+        }
+
+        .ency-word-title {
+            font-size: 1.65rem;
+            font-weight: 900;
+            color: var(--accent-cinnamon);
+        }
+
+        .ency-word-zhuyin {
+            font-size: 0.98rem;
+            color: var(--primary-pine);
+            font-weight: 700;
+            background: #E6F0EC;
+            padding: 2px 10px;
+            border-radius: 999px;
+        }
+
+        .ency-section {
+            margin-bottom: 12px;
+        }
+
+        .ency-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .ency-label {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 6px;
+            margin-bottom: 4px;
+        }
+
+        .label-meaning {
+            background-color: var(--primary-pine);
+            color: #FFF;
+        }
+
+        .label-example {
+            background-color: var(--accent-gold);
+            color: var(--text-dark);
+        }
+
+        .ency-text {
+            font-size: 1.05rem;
+            line-height: 1.65;
+            color: var(--text-dark);
+        }
+
+        /* ==========================================================================
+           7. 「所有詞語解釋總覽」彈出視窗 (Modal)
+           ========================================================================== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(31, 24, 20, 0.65);
+            backdrop-filter: blur(3px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 1000;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-card {
+            background: var(--bg-cream);
+            width: 100%;
+            max-width: 820px;
+            max-height: 85vh;
+            border-radius: var(--radius-lg);
+            border: 3px solid var(--accent-gold);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .modal-header {
+            background: var(--primary-pine);
+            color: #FFF;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-header h2 {
+            font-size: 1.3rem;
+            font-weight: 900;
+        }
+
+        .modal-close {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: #FFF;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .modal-close:hover {
+            background: var(--accent-cinnamon);
+        }
+
+        .modal-body {
+            padding: 20px 24px;
+            overflow-y: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            gap: 14px;
+        }
+
+        .glossary-item {
+            background: #FFF;
+            border: 1.5px solid var(--bg-wood-light);
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        }
+
+        .glossary-item-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+
+        .glossary-word {
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: var(--accent-cinnamon);
+        }
+
+        .glossary-zhuyin {
+            font-size: 0.85rem;
+            color: var(--primary-pine);
+            font-weight: 700;
+        }
+
+        .glossary-def {
+            font-size: 0.96rem;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .glossary-ex {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            background: var(--bg-warm-beige);
+            padding: 6px 10px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ======================================================================
+         頂部標題橫幅 + 冬日聖誕小木屋原創 SVG 插圖
+         ====================================================================== -->
+    <header class="hero-header">
+        <div class="header-container">
+            <div class="title-group">
+                <div class="badge-tag">🎄 國小高年級國語・詞語互動自學</div>
+                <h1 class="main-title">《<span>耶誕節</span>的溫暖琴聲》— 詞語互動式自學網頁</h1>
+                <p class="sub-desc">讀一讀溫馨的冬日故事，點選詞語卡片查詢小百科，並把最適合的詞語放進藍色空格裡吧！</p>
+            </div>
+
+            <!-- 內嵌 SVG 插圖：雪地小木屋、聖誕樹與金色星星 -->
+            <svg class="header-illustration" viewBox="0 0 280 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="雪地聖誕小木屋插圖">
+                <!-- 夜空微光 -->
+                <circle cx="45" cy="28" r="3" fill="#FFF3D6" opacity="0.8"/>
+                <circle cx="115" cy="18" r="2.5" fill="#FFF3D6" opacity="0.7"/>
+                <circle cx="245" cy="24" r="3" fill="#FFF3D6" opacity="0.85"/>
+                <!-- 煙囪與白煙 -->
+                <rect x="85" y="34" width="16" height="26" rx="2" fill="#8C3B2B"/>
+                <path d="M93 28C93 22 101 22 101 16C101 11 95 10 96 5" stroke="#FFFDF7" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+                <!-- 小木屋主體 -->
+                <rect x="46" y="68" width="92" height="54" rx="4" fill="#D99B52" stroke="#5C3A21" stroke-width="2.5"/>
+                <!-- 木頭橫紋線 -->
+                <line x1="46" y1="82" x2="138" y2="82" stroke="#B87A35" stroke-width="2"/>
+                <line x1="46" y1="96" x2="138" y2="96" stroke="#B87A35" stroke-width="2"/>
+                <line x1="46" y1="110" x2="138" y2="110" stroke="#B87A35" stroke-width="2"/>
+                <!-- 小木屋屋頂與積雪 -->
+                <path d="M36 72L92 32L148 72" stroke="#FFFDF7" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M40 72L92 35L144 72" stroke="#B84A39" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- 溫暖發光的窗戶 -->
+                <rect x="60" y="80" width="24" height="24" rx="3" fill="#FFE07D" stroke="#5C3A21" stroke-width="2.5"/>
+                <line x1="72" y1="80" x2="72" y2="104" stroke="#5C3A21" stroke-width="2"/>
+                <line x1="60" y1="92" x2="84" y2="92" stroke="#5C3A21" stroke-width="2"/>
+                <!-- 木門與小花圈 -->
+                <rect x="100" y="84" width="22" height="38" rx="3" fill="#8C4A27" stroke="#5C3A21" stroke-width="2.5"/>
+                <circle cx="111" cy="98" r="5" stroke="#3E7B68" stroke-width="2.5" fill="none"/>
+                <circle cx="111" cy="94" r="1.5" fill="#E53E3E"/>
+                <!-- 聖誕樹 -->
+                <rect x="195" y="102" width="12" height="20" fill="#6B4423"/>
+                <path d="M166 104L201 66L236 104H166Z" fill="#2D5A4C" stroke="#1E3F35" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M172 82L201 48L230 82H172Z" fill="#3E7B68" stroke="#1E3F35" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M179 60L201 32L223 60H179Z" fill="#4E9680" stroke="#1E3F35" stroke-width="2" stroke-linejoin="round"/>
+                <!-- 聖誕樹頂星星與彩球 -->
+                <polygon points="201,18 204,25 211,25 205,29 207,36 201,32 195,36 197,29 191,25 198,25" fill="#F6C84C"/>
+                <circle cx="192" cy="74" r="3" fill="#E53E3E"/>
+                <circle cx="210" cy="88" r="3" fill="#F6C84C"/>
+                <circle cx="186" cy="96" r="3" fill="#FFFDF7"/>
+                <!-- 地面白雪 -->
+                <path d="M12 122C65 117 215 117 268 122" stroke="#FFFDF7" stroke-width="8" stroke-linecap="round"/>
+            </svg>
+        </div>
+    </header>
+
+    <!-- ======================================================================
+         學習步驟提示與填答進度條
+         ====================================================================== -->
+    <section class="guide-bar">
+        <div class="guide-box">
+            <div class="guide-steps">
+                <span class="step-pill">① 點詞語看解釋</span>
+                <span>➔</span>
+                <span class="step-pill">② 點藍色空格填入（或直接拖拉）</span>
+                <span>➔</span>
+                <span class="step-pill">③ 點已填空格可清除更換</span>
+            </div>
+            <div class="progress-badge" id="progress-indicator">填答進度：0 / 15</div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         主學習區：左側故事填空，右側詞庫與詞語小百科
+         ====================================================================== -->
+    <main class="main-layout">
+
+        <!-- 左欄：故事閱讀與填空區 -->
+        <section class="card-panel">
+            <div class="panel-header">
+                <h2 class="panel-title">📖 故事閱讀與填空：《耶誕節的溫暖琴聲》</h2>
+            </div>
+
+            <div class="story-body">
+                <!-- 故事三幕情境插圖（內嵌 SVG） -->
+                <div class="story-illustrations">
+                    <!-- 插圖1：溫暖壁爐 -->
+                    <div class="illus-card">
+                        <svg viewBox="0 0 140 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="20" y="18" width="100" height="62" rx="6" fill="#C86D51" stroke="#5C3A21" stroke-width="2.5"/>
+                            <rect x="14" y="12" width="112" height="10" rx="4" fill="#8C4A27" stroke="#5C3A21" stroke-width="2"/>
+                            <path d="M44 80V46C44 35 55 28 70 28C85 28 96 35 96 46V80H44Z" fill="#3B2F2F"/>
+                            <!-- 火焰 -->
+                            <path d="M70 42C70 42 84 54 81 66C79 73 61 73 59 66C56 54 70 42 70 42Z" fill="#F59E0B"/>
+                            <path d="M70 52C70 52 77 59 75 66C74 70 66 70 65 66C63 59 70 52 70 52Z" fill="#FEF08A"/>
+                            <!-- 木柴 -->
+                            <rect x="52" y="70" width="36" height="6" rx="3" fill="#78350F" transform="rotate(-8 70 73)"/>
+                            <rect x="52" y="70" width="36" height="6" rx="3" fill="#92400E" transform="rotate(8 70 73)"/>
+                        </svg>
+                        <span class="illus-caption">壁爐裡劈啪燃燒的暖火</span>
+                    </div>
+
+                    <!-- 插圖2：慈祥的陳奶奶與小宇 -->
+                    <div class="illus-card">
+                        <svg viewBox="0 0 140 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- 陳奶奶 -->
+                            <circle cx="48" cy="22" r="9" fill="#E2E8F0" stroke="#475569" stroke-width="2"/>
+                            <circle cx="48" cy="36" r="15" fill="#FDE6D8" stroke="#5C3A21" stroke-width="2"/>
+                            <path d="M33 34C33 24 63 24 63 34" fill="#CBD5E1" stroke="#475569" stroke-width="2"/>
+                            <path d="M42 35C43 33 45 33 46 35" stroke="#5C3A21" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M50 35C51 33 53 33 54 35" stroke="#5C3A21" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M44 42C46 45 50 45 52 42" stroke="#B84A39" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M30 78C30 60 66 60 66 78" fill="#B84A39" stroke="#5C3A21" stroke-width="2"/>
+                            <!-- 小宇 -->
+                            <circle cx="96" cy="42" r="13" fill="#FDE6D8" stroke="#5C3A21" stroke-width="2"/>
+                            <path d="M83 40C83 29 109 29 109 40" fill="#4A3525"/>
+                            <circle cx="91" cy="41" r="1.8" fill="#3B2F2F"/>
+                            <circle cx="101" cy="41" r="1.8" fill="#3B2F2F"/>
+                            <path d="M93 46C95 48 97 48 99 46" stroke="#B84A39" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M80 78C80 63 112 63 112 78" fill="#2D5A4C" stroke="#5C3A21" stroke-width="2"/>
+                        </svg>
+                        <span class="illus-caption">慈祥的陳奶奶與貼心的小宇</span>
+                    </div>
+
+                    <!-- 插圖3：溫暖琴聲與音符 -->
+                    <div class="illus-card">
+                        <svg viewBox="0 0 140 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- 鋼琴琴身 -->
+                            <rect x="28" y="36" width="84" height="36" rx="5" fill="#5C3A21" stroke="#3B2313" stroke-width="2.5"/>
+                            <rect x="34" y="52" width="72" height="14" rx="2" fill="#FFFDF7" stroke="#3B2313" stroke-width="1.5"/>
+                            <!-- 黑鍵 -->
+                            <rect x="42" y="52" width="5" height="8" fill="#3B2F2F"/>
+                            <rect x="52" y="52" width="5" height="8" fill="#3B2F2F"/>
+                            <rect x="68" y="52" width="5" height="8" fill="#3B2F2F"/>
+                            <rect x="78" y="52" width="5" height="8" fill="#3B2F2F"/>
+                            <rect x="88" y="52" width="5" height="8" fill="#3B2F2F"/>
+                            <!-- 琴腳 -->
+                            <rect x="36" y="72" width="8" height="10" fill="#3B2313"/>
+                            <rect x="96" y="72" width="8" height="10" fill="#3B2313"/>
+                            <!-- 飄揚音符 -->
+                            <path d="M52 26V14L62 12V24" stroke="#B84A39" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="49" cy="26" r="3.5" fill="#B84A39"/>
+                            <circle cx="59" cy="24" r="3.5" fill="#B84A39"/>
+                            <path d="M88 28V16" stroke="#E5A93B" stroke-width="2.5" stroke-linecap="round"/>
+                            <circle cx="85" cy="28" r="3.5" fill="#E5A93B"/>
+                        </svg>
+                        <span class="illus-caption">陪伴冬日的悠揚琴聲</span>
+                    </div>
+                </div>
+
+                <!-- 故事文章段落（由 JS 動態渲染挖空區） -->
+                <article class="story-text" id="story-container">
+                    <!-- JS 將在此生成完整文章與互動挖空區 -->
+                </article>
+            </div>
+
+            <!-- 批改回饋訊息區 -->
+            <div class="feedback-banner" id="feedback-banner">
+                <span id="feedback-text"></span>
+            </div>
+
+            <!-- 底部功能按鈕列 -->
+            <div class="action-bar">
+                <button type="button" class="btn btn-check" id="btn-check">
+                    <span>✨ 核對答案</span>
+                </button>
+                <button type="button" class="btn btn-reset" id="btn-reset">
+                    <span>🔄 重新挑戰</span>
+                </button>
+                <button type="button" class="btn btn-all-words" id="btn-all-words">
+                    <span>📚 顯示所有詞語解釋</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 右欄：詞庫區與詞語小百科 -->
+        <aside class="right-column">
+            <!-- 詞庫卡片區 -->
+            <section class="card-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">🧩 詞語百寶箱（已打亂順序）</h2>
+                </div>
+                <div class="word-bank-body" id="word-bank-container">
+                    <!-- JS 動態生成打亂順序的 15 張詞語卡片 -->
+                </div>
+            </section>
+
+            <!-- 詞語小百科面板 -->
+            <section class="card-panel encyclopedia-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">💡 詞語小百科</h2>
+                </div>
+                <div class="encyclopedia-content" id="encyclopedia-box">
+                    <div class="ency-empty">
+                        <div class="ency-empty-icon">🔍</div>
+                        <p><strong>點擊上方任一張詞語卡片</strong><br>這裡就會立刻顯示它的生動解釋與例句喔！</p>
+                    </div>
+                </div>
+            </section>
+        </aside>
+
+    </main>
+
+    <!-- ======================================================================
+         所有詞語解釋總覽 Modal
+         ====================================================================== -->
+    <div class="modal-overlay" id="glossary-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="modal-title">📚 《耶誕節的溫暖琴聲》15個重點詞語總覽</h2>
+                <button type="button" class="modal-close" id="btn-close-modal" aria-label="關閉視窗">✕</button>
+            </div>
+            <div class="modal-body" id="glossary-list">
+                <!-- JS 動態生成 15 個詞語完整解釋卡片 -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ==========================================================================
+           1. 詞語資料庫（親切生動、適合國小高年級理解的解釋與例句）
+           ========================================================================== */
+        const WORDS_DATA = [
+            {
+                id: "w1",
+                word: "耶誕節",
+                zhuyin: "ㄧㄝˊ ㄉㄢˋ ㄐㄧㄝˊ",
+                meaning: "每年十二月二十五日，為了紀念耶穌誕生而慶祝的節日。這天到處都有閃亮的聖誕樹和禮物，充滿溫暖歡樂的氣氛。",
+                example: "耶誕節前夕，全家人一起在客廳布置聖誕樹，期待交換禮物的時刻。"
+            },
+            {
+                id: "w2",
+                word: "郊外",
+                zhuyin: "ㄐㄧㄠ ㄨㄞˋ",
+                meaning: "離開熱鬧市中心、靠近大自然與田野的城鎮外圍地區，空氣通常特別清新。",
+                example: "每逢晴朗的週末，爸爸媽媽都會帶我們到郊外踏青、野餐。"
+            },
+            {
+                id: "w3",
+                word: "慈祥",
+                zhuyin: "ㄘˊ ㄒㄧㄤˊ",
+                meaning: "形容長輩溫柔善良、和藹可親的樣子，讓人一看就覺得很安心、很溫暖。",
+                example: "奶奶每次看到我們放學回家，臉上總會露出慈祥的笑容。"
+            },
+            {
+                id: "w4",
+                word: "劈啪",
+                zhuyin: "ㄆㄧ ㄆㄚ",
+                meaning: "模擬聲音的詞語，用來形容木柴燃燒時爆裂，或是鞭炮、拍打東西發出的清脆響聲。",
+                example: "寒流來襲的夜晚，壁爐裡的木柴劈啪劈啪地燒著，驅走了屋裡的寒意。"
+            },
+            {
+                id: "w5",
+                word: "零用錢",
+                zhuyin: "ㄌㄧㄥˊ ㄩㄥˋ ㄑㄧㄢˊ",
+                meaning: "大人給小朋友平時零碎花用的錢。學會妥善存下或使用零用錢，是一種很棒的理財習慣喔！",
+                example: "小美把每週剩下的零用錢都投進小豬撲滿裡，打算買一本喜愛的繪本。"
+            },
+            {
+                id: "w6",
+                word: "厭倦",
+                zhuyin: "ㄧㄢˋ ㄐㄩㄢˋ",
+                meaning: "對某件事物重複做太多次，覺得無聊、不再喜歡或提不起興趣了。",
+                example: "他對探索科學奧祕從不感到厭倦，每天都充滿好奇心。"
+            },
+            {
+                id: "w7",
+                word: "辯護",
+                zhuyin: "ㄅㄧㄢˋ ㄏㄨˋ",
+                meaning: "提出理由或事實來為自己或別人解釋、保護，希望證明沒有做錯事。",
+                example: "看到好朋友被大家誤會，小杰立刻站出來替他辯護，說明事情的真相。"
+            },
+            {
+                id: "w8",
+                word: "自私自利",
+                zhuyin: "ㄗˋ ㄙ ㄗˋ ㄌㄧˋ",
+                meaning: "心中只想到自己的好處和利益，完全不顧慮別人的感受或需要。",
+                example: "如果一個人總是自私自利、不願分享，就很難交到真心的好朋友。"
+            },
+            {
+                id: "w9",
+                word: "貧窮",
+                zhuyin: "ㄆㄧㄣˊ ㄑㄩㄥˊ",
+                meaning: "缺少錢財與物資，生活過得非常辛苦、不寬裕。",
+                example: "雖然童年生活十分貧窮，但他依然努力讀書，從不向命運低頭。"
+            },
+            {
+                id: "w10",
+                word: "關係",
+                zhuyin: "ㄍㄨㄢ ㄒㄧˋ",
+                meaning: "人與人、事物與事物之間的連結或互動情形；也可以用來表示「因為某個原因」。",
+                example: "友善的鄰里關係，讓整個社區就像一個互相照顧的大家庭。"
+            },
+            {
+                id: "w11",
+                word: "稍微",
+                zhuyin: "ㄕㄠ ㄨㄟˊ",
+                meaning: "程度、數量或時間只有一點點，不算太多。",
+                example: "天氣稍微轉涼了，出門記得多加一件薄外套以免著涼。"
+            },
+            {
+                id: "w12",
+                word: "罕見",
+                zhuyin: "ㄏㄢˇ ㄐㄧㄢˋ",
+                meaning: "非常少見、難得遇見的意思，通常用來形容特別珍貴或令人驚喜的事物。",
+                example: "這座高山上生長著許多平地十分罕見的稀有植物。"
+            },
+            {
+                id: "w13",
+                word: "暖烘烘",
+                zhuyin: "ㄋㄨㄢˇ ㄏㄨㄥ ㄏㄨㄥ",
+                meaning: "形容非常溫暖、讓人覺得很舒服的樣子（像剛曬過太陽的棉被一樣）。",
+                example: "冬天鑽進暖烘烘的被窩裡，不一會兒就進入了甜蜜的夢鄉。"
+            },
+            {
+                id: "w14",
+                word: "衷心",
+                zhuyin: "ㄓㄨㄥ ㄒㄧㄣ",
+                meaning: "完全發自內心深處的真誠情感，沒有半點虛假。",
+                example: "畢業典禮上，同學們衷心感謝老師這兩年來的悉心教導。"
+            },
+            {
+                id: "w15",
+                word: "鋼琴",
+                zhuyin: "ㄍㄤ ㄑㄧㄣˊ",
+                meaning: "一種大型鍵盤樂器，彈奏時手指按下黑白琴鍵，會帶動裡面的小木錘敲擊鋼弦，發出清亮悠揚的樂音。",
+                example: "音樂會上，姊姊優雅地彈奏著鋼琴，美妙的琴聲讓全場聽得如癡如醉。"
+            }
+        ];
+
+        /* ==========================================================================
+           2. 故事文本結構（使用 {{詞語}} 標記挖空處，共 15 處）
+           ========================================================================== */
+        const STORY_PARAGRAPHS = [
+            "十二月的寒風吹過城市，也吹進了位於{{郊外}}的一座小木屋。這天正是充滿歡樂氣氛的{{耶誕節}}前夕，壁爐裡的木柴正{{劈啪}}{{劈啪}}地燃燒著，讓整個客廳變得{{暖烘烘}}的。",
+            "小宇坐在客廳角落，手裡緊緊握著存了半年的{{零用錢}}。原本他打算買一臺最新款的遊戲機，因為他早就{{厭倦}}了家裡那幾樣舊玩具。可是，當他透過窗戶看見鄰居陳奶奶正獨自掃雪時，心裡卻動搖了。陳奶奶家境{{貧窮}}，年輕時曾是一名音樂老師，但為了照顧生病的爺爺，多年前不得不賣掉心愛的{{鋼琴}}。儘管生活辛苦，陳奶奶對社區裡的孩子總是十分{{慈祥}}，經常免費教大家唱歌。",
+            "小宇想起昨天弟弟還因為他不肯借玩具，生氣地說他是個{{自私自利}}的人，當時小宇還大聲替自己{{辯護}}，說錢是自己辛苦存的，想怎麼花是自己的事。但此刻，看著陳奶奶在寒風中微微顫抖的背影，小宇覺得自己之前真是太不應該了。這份微妙的鄰里{{關係}}，讓他決定做一件特別的事。",
+            "他和爸媽商量後，用這筆錢買了一臺二手的電子琴，並請爸爸幫忙搬到陳奶奶家。當陳奶奶打開門，看見這份{{罕見}}的驚喜時，眼眶瞬間紅了，她{{稍微}}平復激動的心情後，坐下來彈奏起悠揚的樂曲。聽著動人的旋律，小宇心中湧起一股難以言喻的快樂，他{{衷心}}希望這份溫暖的琴聲，能陪伴陳奶奶度過每一個寒冷的冬天。"
+        ];
+
+        /* ==========================================================================
+           3. 狀態管理變數
+           ========================================================================== */
+        let selectedWord = null;          // 目前選取的詞語字串
+        let shuffledWords = [];           // 打亂後的詞庫陣列
+        let blankAnswers = [];            // 每個空格的標準答案
+        let userAnswers = {};             // 使用者填入的答案 { blankIndex: word }
+        let isChecked = false;            // 是否處於已批改狀態
+
+        /* ==========================================================================
+           4. 工具函式：洗牌演算法 (Fisher-Yates)
+           ========================================================================== */
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        /* ==========================================================================
+           5. 初始化渲染：故事文章與挖空區
+           ========================================================================== */
+        function renderStory() {
+            const container = document.getElementById("story-container");
+            container.innerHTML = "";
+            blankAnswers = [];
+            let blankIndex = 0;
+
+            STORY_PARAGRAPHS.forEach((paragraph) => {
+                const pEl = document.createElement("p");
+                // 以 {{詞語}} 分割字串
+                const parts = paragraph.split(/(\{\{.*?\}\})/g);
+
+                parts.forEach((part) => {
+                    if (part.startsWith("{{") && part.endsWith("}}")) {
+                        const answerWord = part.slice(2, -2);
+                        const currentIndex = blankIndex;
+                        blankAnswers.push(answerWord);
+
+                        // 建立挖空區按鈕/區塊
+                        const slot = document.createElement("span");
+                        slot.className = "blank-slot";
+                        slot.dataset.index = currentIndex;
+                        slot.textContent = "（　　　）";
+                        slot.title = "點擊填入選取的詞語，或點擊已填詞語清除";
+
+                        // 點擊填空 / 清除邏輯
+                        slot.addEventListener("click", () => handleBlankClick(currentIndex));
+
+                        // 拖放 (Drag & Drop) 接收端事件
+                        slot.addEventListener("dragover", (e) => {
+                            e.preventDefault();
+                            slot.classList.add("drag-over");
+                        });
+                        slot.addEventListener("dragleave", () => {
+                            slot.classList.remove("drag-over");
+                        });
+                        slot.addEventListener("drop", (e) => {
+                            e.preventDefault();
+                            slot.classList.remove("drag-over");
+                            const droppedWord = e.dataTransfer.getData("text/plain");
+                            if (droppedWord) {
+                                fillBlank(currentIndex, droppedWord);
+                            }
+                        });
+
+                        pEl.appendChild(slot);
+                        blankIndex++;
+                    } else if (part.length > 0) {
+                        pEl.appendChild(document.createTextNode(part));
+                    }
+                });
+
+                container.appendChild(pEl);
+            });
+        }
+
+        /* ==========================================================================
+           6. 初始化渲染：打亂順序的詞庫卡片區
+           ========================================================================== */
+        function renderWordBank() {
+            const container = document.getElementById("word-bank-container");
+            container.innerHTML = "";
+
+            // 確保打亂順序
+            shuffledWords = shuffleArray(WORDS_DATA);
+
+            shuffledWords.forEach((item) => {
+                const chip = document.createElement("button");
+                chip.type = "button";
+                chip.className = "word-chip";
+                chip.dataset.word = item.word;
+                chip.textContent = item.word;
+                chip.draggable = true;
+                chip.title = "點擊查看詞義並選取，或直接拖拉到文章空格中";
+
+                // 點擊：查詢詞義 + 切換選取狀態
+                chip.addEventListener("click", () => {
+                    selectWord(item.word);
+                    showEncyclopedia(item);
+                });
+
+                // 拖曳開始事件
+                chip.addEventListener("dragstart", (e) => {
+                    selectWord(item.word);
+                    showEncyclopedia(item);
+                    e.dataTransfer.setData("text/plain", item.word);
+                });
+
+                container.appendChild(chip);
+            });
+        }
+
+        /* ==========================================================================
+           7. 互動邏輯：選取詞語、顯示小百科、填入與清除
+           ========================================================================== */
+        function selectWord(word) {
+            selectedWord = word;
+            updateWordBankUI();
+        }
+
+        function showEncyclopedia(wordObj) {
+            const box = document.getElementById("encyclopedia-box");
+            box.innerHTML = `
+                <div class="ency-word-header">
+                    <span class="ency-word-title">${wordObj.word}</span>
+                    <span class="ency-word-zhuyin">${wordObj.zhuyin}</span>
+                </div>
+                <div class="ency-section">
+                    <span class="ency-label label-meaning">📖 詞語小解釋</span>
+                    <p class="ency-text">${wordObj.meaning}</p>
+                </div>
+                <div class="ency-section">
+                    <span class="ency-label label-example">✏️ 生活例句</span>
+                    <p class="ency-text">${wordObj.example}</p>
+                </div>
+            `;
+        }
+
+        function handleBlankClick(index) {
+            // 若目前有選取新詞語，且與該格原本不同 -> 填入或直接覆蓋
+            if (selectedWord) {
+                fillBlank(index, selectedWord);
+                return;
+            }
+
+            // 若未選取新詞語，但該格已有填入答案 -> 點擊清除並退回詞庫
+            if (userAnswers[index]) {
+                clearBlank(index);
+            } else {
+                // 若空格為空且未選詞，溫馨提示學生先點選右側詞語
+                const banner = document.getElementById("feedback-banner");
+                const text = document.getElementById("feedback-text");
+                banner.className = "feedback-banner show partial";
+                text.textContent = "💡 小提示：請先點擊右側「詞語百寶箱」中的任一張詞語卡片，再點擊藍色空格填入喔！";
+            }
+        }
+
+        function fillBlank(index, word) {
+            // 注意：故事中「劈啪」連續出現兩次（劈啪劈啪），需特別允許該詞可填兩格，其餘詞語若已填在別格則自動移轉
+            if (word !== "劈啪") {
+                Object.keys(userAnswers).forEach((key) => {
+                    if (Number(key) !== index && userAnswers[key] === word) {
+                        delete userAnswers[key];
+                    }
+                });
+            } else {
+                // 「劈啪」最多佔用兩格，若已佔兩格且填入第三格，清除最早的那格
+                const usedIndices = Object.keys(userAnswers)
+                    .map(Number)
+                    .filter((k) => k !== index && userAnswers[k] === "劈啪");
+                if (usedIndices.length >= 2) {
+                    delete userAnswers[usedIndices[0]];
+                }
+            }
+
+            userAnswers[index] = word;
+            selectedWord = null; // 填入後取消選取，方便學生接著點擊已填格子清除或選下一個詞
+            clearValidationState();
+            updateAllSlotsUI();
+            updateWordBankUI();
+            updateProgress();
+        }
+
+        function clearBlank(index) {
+            delete userAnswers[index];
+            clearValidationState();
+            updateAllSlotsUI();
+            updateWordBankUI();
+            updateProgress();
+        }
+
+        /* ==========================================================================
+           8. UI 狀態同步更新
+           ========================================================================== */
+        function updateAllSlotsUI() {
+            const slots = document.querySelectorAll(".blank-slot");
+            slots.forEach((slot) => {
+                const idx = Number(slot.dataset.index);
+                const ans = userAnswers[idx];
+                slot.classList.remove("filled", "correct", "wrong");
+
+                if (ans) {
+                    slot.textContent = ans;
+                    slot.classList.add("filled");
+                } else {
+                    slot.textContent = "（　　　）";
+                }
+            });
+        }
+
+        function updateWordBankUI() {
+            // 計算每個詞語被使用的次數
+            const usageCount = {};
+            Object.values(userAnswers).forEach((w) => {
+                usageCount[w] = (usageCount[w] || 0) + 1;
+            });
+
+            const chips = document.querySelectorAll(".word-chip");
+            chips.forEach((chip) => {
+                const w = chip.dataset.word;
+                chip.classList.toggle("selected", selectedWord === w);
+
+                // 「劈啪」需使用2次才算用完，其餘詞語使用1次即標示為已使用
+                const maxNeeded = w === "劈啪" ? 2 : 1;
+                const isUsedUp = (usageCount[w] || 0) >= maxNeeded;
+                chip.classList.toggle("used", isUsedUp);
+            });
+        }
+
+        function updateProgress() {
+            const filledCount = Object.keys(userAnswers).length;
+            const total = blankAnswers.length;
+            document.getElementById("progress-indicator").textContent = `填答進度：${filledCount} / ${total}`;
+        }
+
+        function clearValidationState() {
+            isChecked = false;
+            const banner = document.getElementById("feedback-banner");
+            banner.className = "feedback-banner";
+        }
+
+        /* ==========================================================================
+           9. 核對答案、重新挑戰、所有詞語解釋總覽
+           ========================================================================== */
+        function checkAnswers() {
+            const slots = document.querySelectorAll(".blank-slot");
+            let correctCount = 0;
+            let emptyCount = 0;
+
+            slots.forEach((slot) => {
+                const idx = Number(slot.dataset.index);
+                const userAns = userAnswers[idx];
+                const rightAns = blankAnswers[idx];
+
+                slot.classList.remove("correct", "wrong");
+
+                if (!userAns) {
+                    emptyCount++;
+                } else if (userAns === rightAns) {
+                    slot.classList.add("correct");
+                    correctCount++;
+                } else {
+                    slot.classList.add("wrong");
+                }
+            });
+
+            isChecked = true;
+            const total = blankAnswers.length;
+            const banner = document.getElementById("feedback-banner");
+            const text = document.getElementById("feedback-text");
+
+            if (correctCount === total) {
+                banner.className = "feedback-banner show perfect";
+                text.textContent = `🎉 太棒了！全部 ${total} 格都答對了！你完全讀懂了《耶誕節的溫暖琴聲》這篇感人的故事！`;
+            } else {
+                banner.className = "feedback-banner show partial";
+                const emptyMsg = emptyCount > 0 ? `，還有 ${emptyCount} 格尚未填寫` : "";
+                text.textContent = `🌟 目前答對 ${correctCount} / ${total} 題${emptyMsg}。紅色標記的地方可以再想想看，點擊紅字格子就能清除重填喔！`;
+            }
+        }
+
+        function resetAll() {
+            userAnswers = {};
+            selectedWord = null;
+            clearValidationState();
+            renderWordBank(); // 重新打亂詞庫順序增加挑戰樂趣
+            updateAllSlotsUI();
+            updateProgress();
+
+            // 重置小百科提示
+            document.getElementById("encyclopedia-box").innerHTML = `
+                <div class="ency-empty">
+                    <div class="ency-empty-icon">🔍</div>
+                    <p><strong>已清空所有格子並重新洗牌！</strong><br>點擊上方任一張詞語卡片查看解釋，開始新一輪挑戰吧！</p>
+                </div>
+            `;
+        }
+
+        function initGlossaryModal() {
+            const listContainer = document.getElementById("glossary-list");
+            listContainer.innerHTML = "";
+
+            WORDS_DATA.forEach((item, idx) => {
+                const card = document.createElement("div");
+                card.className = "glossary-item";
+                card.innerHTML = `
+                    <div class="glossary-item-top">
+                        <span class="glossary-word">${idx + 1}. ${item.word}</span>
+                        <span class="glossary-zhuyin">${item.zhuyin}</span>
+                    </div>
+                    <div class="glossary-def">${item.meaning}</div>
+                    <div class="glossary-ex"><strong>例句：</strong>${item.example}</div>
+                `;
+                listContainer.appendChild(card);
+            });
+
+            const modal = document.getElementById("glossary-modal");
+            document.getElementById("btn-all-words").addEventListener("click", () => {
+                modal.classList.add("open");
+            });
+            document.getElementById("btn-close-modal").addEventListener("click", () => {
+                modal.classList.remove("open");
+            });
+            modal.addEventListener("click", (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove("open");
+                }
+            });
+        }
+
+        /* ==========================================================================
+           10. 網頁載入啟動
+           ========================================================================== */
+        window.addEventListener("DOMContentLoaded", () => {
+            renderStory();
+            renderWordBank();
+            updateProgress();
+            initGlossaryModal();
+
+            document.getElementById("btn-check").addEventListener("click", checkAnswers);
+            document.getElementById("btn-reset").addEventListener("click", resetAll);
+        });
+    </script>
+</body>
+</html>
